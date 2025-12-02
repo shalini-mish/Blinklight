@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3x3 LED Blink Pattern</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #222;
+            color: white;
+            font-family: Arial;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            gap: 10px;
+        }
+
+        .cell {
+            width: 80px;
+            height: 80px;
+            background: #444;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #000;
+            transition: 0.3s;
+        }
+
+        .on {
+            background: yellow;
+            box-shadow: 0 0 20px yellow;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="grid">
+    <div id="c00" class="cell"></div>
+    <div id="c01" class="cell"></div>
+    <div id="c02" class="cell"></div>
+
+    <div id="c10" class="cell"></div>
+    <div id="c11" class="cell"></div>
+    <div id="c12" class="cell"></div>
+
+    <div id="c20" class="cell"></div>
+    <div id="c21" class="cell"></div>
+    <div id="c22" class="cell"></div>
+</div>
+
+<script>
+    function sleep(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function blink(positions) {
+        // Turn ON
+        positions.forEach(p => {
+            document.getElementById(`c${p[0]}${p[1]}`).classList.add("on");
+        });
+
+        await sleep(800);
+
+        // Turn OFF
+        positions.forEach(p => {
+            document.getElementById(`c${p[0]}${p[1]}`).classList.remove("on");
+        });
+
+        await sleep(300);
+    }
+
+    async function start() {
+        while (true) {
+
+            await blink([[2,2]]);                    // Step 1
+            await blink([[2,1], [1,2]]);             // Step 2
+            await blink([[0,2], [1,1], [2,0]]);      // Step 3
+            await blink([[0,1], [1,0]]);             // Step 4
+            await blink([[0,0]]);                    // Step 5
+        }
+    }
+
+    start();
+</script>
+
+</body>
+</html>
